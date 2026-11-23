@@ -9,7 +9,7 @@ feeders:
   - 1.0
   - 0.0
   pitch: 4.0
-  count: 4
+  count: 0
   capacity: null
   rotation: 0.0
   pick_depth: 7.5
@@ -21,7 +21,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 100nF
   package: ''
   bank: ''
   lane: null
@@ -47,7 +47,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 10K
   package: ''
   bank: ''
   lane: null
@@ -73,12 +73,12 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 100K
   package: ''
   bank: ''
   lane: null
 - id: L4
-  name: L4
+  name: L4-8mm
   kind: drag
   pick:
   - -115.4
@@ -92,19 +92,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - -0.7620092660326749
+  - -105.401
+  - -0.762
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 10nF
   package: ''
   bank: ''
   lane: null
 - id: L5
-  name: L5
+  name: L5-8mm
   kind: drag
   pick:
   - -115.399
@@ -118,23 +118,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 12.039746403316265
+  - -105.401
+  - 12.04
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 1uF
   package: ''
   bank: ''
   lane: null
 - id: L6
-  name: L6
+  name: L6-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 21.854425749817118
+  - -115.399
+  - 21.854
   direction:
   - 1.0
   - 0.0
@@ -144,23 +144,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 25.115825408436965
+  - -105.401
+  - 25.116
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: MMBTA06LT1G
   package: ''
   bank: ''
   lane: null
 - id: L7
-  name: L7
+  name: L7-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 34.65618141916606
+  - -115.399
+  - 34.656
   direction:
   - 1.0
   - 0.0
@@ -170,23 +170,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 38.009022189709825
+  - -105.401
+  - 38.009
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: '100'
   package: ''
   bank: ''
   lane: null
 - id: L8
-  name: L8
+  name: L8-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 47.549378200438916
+  - -115.399
+  - 47.549
   direction:
   - 1.0
   - 0.0
@@ -196,23 +196,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 51.08510119483053
+  - -105.401
+  - 51.085
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: "1\xB5F_100V"
   package: ''
   bank: ''
   lane: null
 - id: L9
-  name: L9
+  name: L9-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 60.44257498171178
+  - -115.399
+  - 60.443
   direction:
   - 1.0
   - 0.0
@@ -222,19 +222,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 63.73445501097294
+  - -105.401
+  - 63.734
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 10uF
   package: ''
   bank: ''
   lane: null
 - id: L10
-  name: L10
+  name: L10-8mm
   kind: drag
   pick:
   - -115.399
@@ -248,19 +248,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 76.90197512801755
+  - -105.401
+  - 76.902
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 22uF
   package: ''
   bank: ''
   lane: null
 - id: L11
-  name: L11
+  name: L11-8mm
   kind: drag
   pick:
   - -115.399
@@ -274,19 +274,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 90.00853450377957
+  - -105.401
+  - 90.009
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 33uF
   package: ''
   bank: ''
   lane: null
 - id: L12
-  name: L12
+  name: L12-8mm
   kind: drag
   pick:
   - -115.399
@@ -300,19 +300,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 102.81029017312851
+  - -105.401
+  - 102.81
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 100nF_100V
   package: ''
   bank: ''
   lane: null
 - id: L13
-  name: L13
+  name: L13-8mm
   kind: drag
   pick:
   - -115.399
@@ -326,23 +326,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 115.88636917824921
+  - -105.401
+  - 115.886
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 10K2
   package: ''
   bank: ''
   lane: null
 - id: L14
-  name: L14
+  name: L14-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 125.57912704218484
+  - -115.399
+  - 125.579
   direction:
   - 1.0
   - 0.0
@@ -352,23 +352,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 128.77956595952207
+  - -105.401
+  - 128.78
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 12K
   package: ''
   bank: ''
   lane: null
 - id: L15
-  name: L15
+  name: L15-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 138.62472567666424
+  - -115.399
+  - 138.625
   direction:
   - 1.0
   - 0.0
@@ -378,23 +378,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 141.67276274079492
+  - -105.401
+  - 141.673
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 150K
   package: ''
   bank: ''
   lane: null
 - id: L16
-  name: L16
+  name: L16-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 151.5179224579371
+  - -115.399
+  - 151.518
   direction:
   - 1.0
   - 0.0
@@ -404,23 +404,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 154.5659595220678
+  - -105.401
+  - 154.566
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 2.2uF
   package: ''
   bank: ''
   lane: null
 - id: L17
-  name: L17
+  name: L17-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 164.13679590343818
+  - -115.399
+  - 164.137
   direction:
   - 1.0
   - 0.0
@@ -430,23 +430,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 167.6420385271885
+  - -105.401
+  - 167.642
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 220K
   package: ''
   bank: ''
   lane: null
 - id: L18
-  name: L18
+  name: L18-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 177.12143379663496
+  - -115.399
+  - 177.121
   direction:
   - 1.0
   - 0.0
@@ -456,23 +456,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 180.53523530846135
+  - -105.401
+  - 180.535
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 270K
   package: ''
   bank: ''
   lane: null
 - id: L19
-  name: L19
+  name: L19-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 190.19751280175566
+  - -115.399
+  - 190.198
   direction:
   - 1.0
   - 0.0
@@ -482,23 +482,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 193.4284320897342
+  - -105.401
+  - 193.428
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 27K
   package: ''
   bank: ''
   lane: null
 - id: L20
-  name: L20
+  name: L20-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 203.18215069495244
+  - -115.399
+  - 203.182
   direction:
   - 1.0
   - 0.0
@@ -508,23 +508,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 206.5045110948549
+  - -105.401
+  - 206.505
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 2K2
   package: ''
   bank: ''
   lane: null
 - id: L21
-  name: L21
+  name: L21-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 216.25822970007314
+  - -115.399
+  - 216.258
   direction:
   - 1.0
   - 0.0
@@ -534,23 +534,23 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 219.5805900999756
+  - -105.401
+  - 219.581
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 2pF
   package: ''
   bank: ''
   lane: null
 - id: L22
-  name: L22
+  name: L22-8mm
   kind: drag
   pick:
-  - -115.3986832479883
-  - 229.15142648134602
+  - -115.399
+  - 229.151
   direction:
   - 1.0
   - 0.0
@@ -560,19 +560,19 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - -105.4011216776396
-  - 232.56522799317239
+  - -105.401
+  - 232.565
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 39K
   package: ''
   bank: ''
   lane: null
 - id: L23
-  name: L23
+  name: L23-12mm
   kind: drag
   pick:
   - -116.405
@@ -593,12 +593,12 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: LMR51625XFDDCR
   package: ''
   bank: ''
   lane: null
 - id: L24
-  name: L24
+  name: L24-12mm
   kind: drag
   pick:
   - -116.405
@@ -627,8 +627,8 @@ feeders:
   name: L25-12mm
   kind: drag
   pick:
-  - -116.40453547915142
-  - 278.0724213606438
+  - -116.405
+  - 278.072
   direction:
   - 1.0
   - 0.0
@@ -659,7 +659,7 @@ feeders:
   - 1.0
   - 0.0
   pitch: 12.0
-  count: 12
+  count: 0
   capacity: null
   rotation: 0.0
   pick_depth: 7.5
@@ -671,7 +671,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: SK810-3G
   package: ''
   bank: ''
   lane: null
@@ -697,7 +697,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 4.7uF
   package: ''
   bank: ''
   lane: null
@@ -723,7 +723,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 470K
   package: ''
   bank: ''
   lane: null
@@ -749,7 +749,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: INA240A1D
   package: ''
   bank: ''
   lane: null
@@ -775,7 +775,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: AMS1117-5.0
   package: ''
   bank: ''
   lane: null
@@ -801,7 +801,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: IPD096N08N3_G
   package: ''
   bank: ''
   lane: null
@@ -827,7 +827,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: STPS15L60CB-TR
   package: ''
   bank: ''
   lane: null
@@ -853,7 +853,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 3.9uH
   package: ''
   bank: ''
   lane: null
@@ -861,8 +861,8 @@ feeders:
   name: B8-8mm
   kind: drag
   pick:
-  - 123.7198244330651
-  - 295.84247744452574
+  - 123.72
+  - 295.842
   direction:
   - 1.0
   - 0.0
@@ -872,14 +872,14 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - 127.2250670568154
-  - 293.9222140941234
+  - 127.225
+  - 293.922
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 47K
   package: ''
   bank: ''
   lane: null
@@ -905,7 +905,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 8pF
   package: ''
   bank: ''
   lane: null
@@ -913,8 +913,8 @@ feeders:
   name: B10-8mm
   kind: drag
   pick:
-  - 147.52499390392586
-  - 295.84247744452574
+  - 147.525
+  - 295.842
   direction:
   - 1.0
   - 0.0
@@ -924,14 +924,14 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - 150.99975615703488
-  - 293.9222140941234
+  - 151.0
+  - 293.922
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: PMBTA92
   package: ''
   bank: ''
   lane: null
@@ -939,8 +939,8 @@ feeders:
   name: B11-8mm
   kind: drag
   pick:
-  - 159.50377956595952
-  - 295.84247744452574
+  - 159.504
+  - 295.842
   direction:
   - 1.0
   - 0.0
@@ -950,14 +950,14 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - 162.9785418190685
-  - 293.9222140941234
+  - 162.979
+  - 293.922
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 100_Ohm
   package: ''
   bank: ''
   lane: null
@@ -965,8 +965,8 @@ feeders:
   name: B12-8mm
   kind: drag
   pick:
-  - 171.39112411606925
-  - 295.84247744452574
+  - 171.391
+  - 295.842
   direction:
   - 1.0
   - 0.0
@@ -976,14 +976,14 @@ feeders:
   rotation: 0.0
   pick_depth: 7.5
   prick:
-  - 174.86588636917824
-  - 293.9222140941234
+  - 174.866
+  - 293.922
   needs_feed: true
   tray_end: null
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: 10uH
   package: ''
   bank: ''
   lane: null
