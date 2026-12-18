@@ -89,7 +89,10 @@ def test_feeder_crud_and_validation(env):
     # Drag feeder needs a prick position.
     assert c.put("/api/feeders/F2", json={"kind": "drag", "pick": [60, 80]}).status_code == 400
     assert c.put("/api/feeders/F2", json={"kind": "bogus"}).status_code == 400
-    assert c.put("/api/feeders/F2", json={"pitch": 0}).status_code == 400
+    r = c.put("/api/feeders/F2", json={"kind": "drag", "pick": [60, 80], "prick": [56, 84], "pitch": 0})
+    assert r.status_code == 400 and "pitch" in r.json()["detail"]
+    r = c.put("/api/feeders/F2", json={"pitch": -1})
+    assert r.status_code == 400 and "negative" in r.json()["detail"]
     assert c.put("/api/feeders/F2", json={"direction": [0, 0]}).status_code == 400
     assert c.put("/api/feeders/F2", json={"pick": [1, 2, 3]}).status_code == 400
     drag = {"name": "SOT-23", "kind": "drag", "pick": [60, 80], "pitch": 4.0,
@@ -340,3 +343,116 @@ def test_tray_feeder_teach_end_then_pick_row_by_row(env):
     assert feeder(env, "FT")["count"] == 2
     assert c.post("/api/feeders/FT/feed").status_code == 409  # a tray never needs a feed
     assert c.post("/api/head/discard", json={"nozzle": 1}).status_code == 200
+
+
+def move_tip(env, n, x, y):
+    """Move the head so that nozzle n's tip is over world point (x, y)."""
+    t = SIM_NOZZLE_OFFSETS[n]
+    move_head(env, x - t[0], y - t[1])
+
+
+def test_teach_from_nozzle_records_the_point_under_the_tip(env):
+    """Feeders tab "from nozzle": the recorded point is head + the nozzle offset; no body still uses the camera."""
+    c = env.client
+    r = c.put("/api/feeders/FN", json={"kind": "strip", "pick": [60, 40], "pitch": 4.0, "capacity": 10})
+    assert r.status_code == 200, r.text
+
+    move_tip(env, 1, 70.0, 45.0)
+    assert c.post("/api/feeders/FN/teach/pick", json={"tool": 1}).status_code == 200
+    assert close(feeder(env, "FN")["pick"], (70.0, 45.0))
+    move_tip(env, 2, 72.0, 47.0)
+    assert c.post("/api/feeders/FN/teach/pick", json={"tool": 2}).status_code == 200
+    assert close(feeder(env, "FN")["pick"], (72.0, 47.0))
+    assert feeder(env, "FN")["count"] == 0
+
+    move_tip(env, 1, 56.0, 84.0)
+    assert c.post("/api/feeders/FN/teach/prick", json={"tool": 1}).status_code == 200
+    assert close(feeder(env, "FN")["prick"], (56.0, 84.0))
+
+    move_head(env, 66.0, 42.0)  # no body: the camera centre, as before
+    assert c.post("/api/feeders/FN/teach/pick").status_code == 200
+    assert close(feeder(env, "FN")["pick"], (66.0, 42.0))
+    assert c.post("/api/feeders/FN/teach/pick", json={"tool": "camera"}).status_code == 200
+
+
+def test_teach_from_nozzle_bad_tool_is_400(env):
+    c = env.client
+    for bad in (3, "prick", "1", 1.5, None, True):
+        for route in ("teach/pick", "teach/prick", "goto"):
+            r = c.post(f"/api/feeders/FN/{route}", json={"tool": bad})
+            assert r.status_code == 400, (route, bad, r.text)
+
+
+def test_teach_from_nozzle_without_offset_is_409(env):
+    c = env.client
+    cal = c.app.state.calibration
+    saved = dict(cal.nozzle_offset)
+    before = feeder(env, "FN")
+    cal.nozzle_offset.pop(2)
+    try:
+        r = c.post("/api/feeders/FN/teach/pick", json={"tool": 2})
+        assert r.status_code == 409 and "nozzle 2 has no offset" in r.json()["detail"]
+        assert c.post("/api/feeders/FN/teach/prick", json={"tool": 2}).status_code == 409
+        assert c.post("/api/feeders/FN/goto", json={"tool": 2}).status_code == 409
+    finally:
+        cal.nozzle_offset.clear()
+        cal.nozzle_offset.update(saved)
+    assert feeder(env, "FN")["pick"] == before["pick"]
+
+
+def test_goto_with_nozzle_puts_the_head_at_pick_minus_offset(env):
+    c = env.client
+    move_head(env, 120.0, 90.0)
+    assert c.post("/api/feeders/FN/goto", json={"tool": 1}).status_code == 200
+    pick = feeder(env, "FN")["pick_location"]
+    t1 = SIM_NOZZLE_OFFSETS[1]
+    assert close(head(env), (pick[0] - t1[0], pick[1] - t1[1]))
+    assert close((head(env)[0] + t1[0], head(env)[1] + t1[1]), pick)  # the tip is on the pocket
+
+    move_head(env, 120.0, 90.0)
+    assert c.post("/api/feeders/FN/goto").status_code == 200  # no body: the camera goes to the pocket
+    assert close(head(env), pick)
+
+
+def test_tray_end_from_nozzle(env):
+    c = env.client
+    base = {"name": "tray", "kind": "tray", "pick": [100, 60], "tray_cols": 3, "tray_rows": 2,
+            "pick_depth": 3.0, "tray_end": [100, 60]}
+    assert c.put("/api/feeders/FNT", json=base).status_code == 200
+    assert c.post("/api/feeders/FN/teach/tray-end", json={"tool": 2}).status_code == 409  # not a tray
+    move_tip(env, 2, 108.0, 68.0)
+    r = c.post("/api/feeders/FNT/teach/tray-end", json={"tool": 2})
+    assert r.status_code == 200, r.text
+    assert close(feeder(env, "FNT")["tray_end"], (108.0, 68.0))
+    assert c.delete("/api/feeders/FNT").status_code == 200
+    assert c.delete("/api/feeders/FN").status_code == 200
+
+
+def test_hand_fed_strip_pitch_zero_saved_and_round_trips(tmp_path):
+    # Pitch 0 on a strip: the part is always at the taught pick point.
+    with start_app(tmp_path) as e:
+        c = e.client
+        r = c.put("/api/feeders/H1", json={"name": "reel", "kind": "strip", "pick": [60, 40],
+                                           "direction": [1, 0], "pitch": 0, "capacity": 5})
+        assert r.status_code == 200, r.text
+        got = feeder(e, "H1")
+        assert got["pitch"] == 0 and got["pick_location"] == [60.0, 40.0]
+        assert got["remaining"] == 5
+
+        assert c.put("/api/feeders/H2", json={"kind": "drag", "pick": [60, 80], "prick": [56, 84],
+                                              "pitch": 0}).status_code == 400
+        nan = c.put("/api/feeders/H3", content=b'{"pitch": NaN}', headers={"content-type": "application/json"})
+        assert nan.status_code == 400 and "pitch" in nan.json()["detail"]
+
+        stored = yaml_feeders(tmp_path / "feeders.yaml")
+        assert [f["id"] for f in stored] == ["H1"] and stored[0]["pitch"] == 0
+
+        # Restart on the same file: the strip is still there with pitch 0.
+    with start_app(tmp_path) as e:
+        assert feeder(e, "H1")["pitch"] == 0
+
+
+def yaml_feeders(path):
+    import yaml
+
+    return yaml.safe_load(path.read_text())["feeders"]

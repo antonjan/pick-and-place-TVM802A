@@ -11,7 +11,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.432
@@ -37,7 +37,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.462
@@ -63,7 +63,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -73,7 +73,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 100K
+  value: 1uF
   package: ''
   bank: ''
   lane: null
@@ -89,7 +89,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -115,7 +115,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -125,7 +125,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 1uF
+  value: MMBTA06LT1G
   package: ''
   bank: ''
   lane: null
@@ -141,7 +141,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -151,7 +151,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: MMBTA06LT1G
+  value: 100K
   package: ''
   bank: ''
   lane: null
@@ -167,7 +167,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -177,7 +177,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: '100'
+  value: "1\xB5F_100V"
   package: ''
   bank: ''
   lane: null
@@ -193,7 +193,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -203,7 +203,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: "1\xB5F_100V"
+  value: '100'
   package: ''
   bank: ''
   lane: null
@@ -219,7 +219,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -245,7 +245,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -271,7 +271,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -297,7 +297,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -307,7 +307,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 100nF_100V
+  value: 8pF
   package: ''
   bank: ''
   lane: null
@@ -323,7 +323,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -333,7 +333,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 10K2
+  value: 2pF
   package: ''
   bank: ''
   lane: null
@@ -349,7 +349,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -359,7 +359,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 12K
+  value: 4.7uF
   package: ''
   bank: ''
   lane: null
@@ -375,7 +375,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -385,7 +385,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 150K
+  value: 2.2uF
   package: ''
   bank: ''
   lane: null
@@ -401,7 +401,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 270.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -411,7 +411,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 2.2uF
+  value: 100nF_100V
   package: ''
   bank: ''
   lane: null
@@ -437,7 +437,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 220K
+  value: PMBTA92
   package: ''
   bank: ''
   lane: null
@@ -453,7 +453,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: -90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -463,7 +463,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 270K
+  value: 2K2
   package: ''
   bank: ''
   lane: null
@@ -479,7 +479,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -489,7 +489,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 27K
+  value: 39K
   package: ''
   bank: ''
   lane: null
@@ -505,7 +505,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -515,7 +515,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 2K2
+  value: 470K
   package: ''
   bank: ''
   lane: null
@@ -531,7 +531,7 @@ feeders:
   pitch: 4.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -541,7 +541,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 2pF
+  value: 27K
   package: ''
   bank: ''
   lane: null
@@ -567,7 +567,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 39K
+  value: 12K
   package: ''
   bank: ''
   lane: null
@@ -583,7 +583,7 @@ feeders:
   pitch: 12.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 90.0
   pick_depth: 7.5
   prick:
   - -105.401
@@ -593,7 +593,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: LMR51625XFDDCR
+  value: INA240A1D
   package: ''
   bank: ''
   lane: null
@@ -619,7 +619,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: AMS1117-5.0
   package: ''
   bank: ''
   lane: null
@@ -632,10 +632,10 @@ feeders:
   direction:
   - 1.0
   - 0.0
-  pitch: 12.0
+  pitch: 8.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: -270.0
   pick_depth: 7.5
   prick:
   - -107.139
@@ -645,7 +645,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: ''
+  value: RESET
   package: ''
   bank: ''
   lane: null
@@ -697,7 +697,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 4.7uF
+  value: 10K2
   package: ''
   bank: ''
   lane: null
@@ -723,7 +723,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 470K
+  value: 220K
   package: ''
   bank: ''
   lane: null
@@ -734,12 +734,12 @@ feeders:
   - 10.028
   - 297.397
   direction:
-  - 1.0
   - 0.0
-  pitch: 4.0
+  - -1.0
+  pitch: 8.0
   count: 0
   capacity: null
-  rotation: 0.0
+  rotation: 180.0
   pick_depth: 7.5
   prick:
   - 15.515
@@ -749,7 +749,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: INA240A1D
+  value: Boot
   package: ''
   bank: ''
   lane: null
@@ -775,7 +775,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: AMS1117-5.0
+  value: ESP32-C3FH4X
   package: ''
   bank: ''
   lane: null
@@ -801,7 +801,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: IPD096N08N3_G
+  value: SBR15U100CTL-13
   package: ''
   bank: ''
   lane: null
@@ -827,7 +827,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: STPS15L60CB-TR
+  value: 10uH
   package: ''
   bank: ''
   lane: null
@@ -853,7 +853,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 3.9uH
+  value: IPD135N08N3GATMA1
   package: ''
   bank: ''
   lane: null
@@ -879,7 +879,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 47K
+  value: 270K
   package: ''
   bank: ''
   lane: null
@@ -905,7 +905,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 8pF
+  value: 47K
   package: ''
   bank: ''
   lane: null
@@ -931,7 +931,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: PMBTA92
+  value: 150K
   package: ''
   bank: ''
   lane: null
@@ -957,7 +957,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 100_Ohm
+  value: LMR51625XFDDCR
   package: ''
   bank: ''
   lane: null
@@ -983,7 +983,7 @@ feeders:
   tray_cols: 1
   tray_rows: 1
   enabled: true
-  value: 10uH
+  value: 1N4148W
   package: ''
   bank: ''
   lane: null
@@ -1056,6 +1056,490 @@ feeders:
   prick:
   - 226.80443794196538
   - 295.3852718849061
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: GSFD6959
+  package: ''
+  bank: ''
+  lane: null
+- id: F1
+  name: F1-12mm
+  kind: strip
+  pick:
+  - -31.578
+  - -81.962
+  direction:
+  - 0.0
+  - 1.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick:
+  - 0.0
+  - 0.0
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: ''
+  package: ''
+  bank: ''
+  lane: null
+- id: F2
+  name: F2-12mm
+  kind: strip
+  pick:
+  - -15.941233845403561
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: ''
+  package: ''
+  bank: ''
+  lane: null
+- id: F3
+  name: F3-12mm
+  kind: strip
+  pick:
+  - -0.03
+  - -81.962
+  direction:
+  - 0.0
+  - 1.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick:
+  - 0.0
+  - 0.0
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: ''
+  package: ''
+  bank: ''
+  lane: null
+- id: F4
+  name: F4-8mm
+  kind: strip
+  pick:
+  - 14.051450865642522
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 2nH
+  package: ''
+  bank: ''
+  lane: null
+- id: F5
+  name: F5-8mm
+  kind: strip
+  pick:
+  - 26.030236527676173
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 4.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 2.2nH
+  package: ''
+  bank: ''
+  lane: null
+- id: F6
+  name: F6-8mm
+  kind: strip
+  pick:
+  - 38.009
+  - -81.962
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 2N7002K
+  package: ''
+  bank: ''
+  lane: null
+- id: F7
+  name: F7-8mm
+  kind: strip
+  pick:
+  - 50.07924896366739
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 330_Ohm
+  package: ''
+  bank: ''
+  lane: null
+- id: F8
+  name: F8-8mm
+  kind: strip
+  pick:
+  - 62.14947573762496
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 240_Ohm_1/4W
+  package: ''
+  bank: ''
+  lane: null
+- id: F9
+  name: F9-8mm
+  kind: strip
+  pick:
+  - 73.94537917581079
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 300_Ohm
+  package: ''
+  bank: ''
+  lane: null
+- id: F10
+  name: F10-8mm
+  kind: strip
+  pick:
+  - 86.01560594976834
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 7.5_Ohm_0.5_W
+  package: ''
+  bank: ''
+  lane: null
+- id: F11
+  name: F11-8mm
+  kind: strip
+  pick:
+  - 98.086
+  - -81.962
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 100_Ohm
+  package: ''
+  bank: ''
+  lane: null
+- id: F12
+  name: F12-8mm
+  kind: strip
+  pick:
+  - 110.33894172153134
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 47_Ohm
+  package: ''
+  bank: ''
+  lane: null
+- id: F13
+  name: F13-8mm
+  kind: strip
+  pick:
+  - 122.409
+  - -81.962
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 143K
+  package: ''
+  bank: ''
+  lane: null
+- id: F14
+  name: F14-8mm
+  kind: strip
+  pick:
+  - 133.83930748597902
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 31K6
+  package: ''
+  bank: ''
+  lane: null
+- id: F15
+  name: F15-8mm
+  kind: strip
+  pick:
+  - 146.092
+  - -81.962
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: REF2033
+  package: ''
+  bank: ''
+  lane: null
+- id: F16
+  name: F16-8mm
+  kind: strip
+  pick:
+  - 158.34552548158985
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: MCP3221A5T-E/OT
+  package: ''
+  bank: ''
+  lane: null
+- id: F17
+  name: F17-8mm
+  kind: strip
+  pick:
+  - 170.04998780785175
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: 40MHz
+  package: ''
+  bank: ''
+  lane: null
+- id: F18
+  name: F18-12mm
+  kind: strip
+  pick:
+  - 184.13191904413557
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: ''
+  package: ''
+  bank: ''
+  lane: null
+- id: F19
+  name: F19-12mm
+  kind: strip
+  pick:
+  - 200.04267251889783
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
+  needs_feed: true
+  tray_end: null
+  tray_cols: 1
+  tray_rows: 1
+  enabled: true
+  value: ''
+  package: ''
+  bank: ''
+  lane: null
+- id: F20
+  name: F20-12mm
+  kind: strip
+  pick:
+  - 216.07534747622532
+  - -81.96171665447451
+  direction:
+  - 1.0
+  - 0.0
+  pitch: 0.0
+  count: 0
+  capacity: null
+  rotation: 0.0
+  pick_depth: 7.5
+  prick: null
   needs_feed: true
   tray_end: null
   tray_cols: 1

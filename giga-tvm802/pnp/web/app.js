@@ -40,12 +40,20 @@ const TASKS = {
 const FEEDER_ACTIONS = {
   "teach-pick": { label: "Teach pick", needs: true,
                   run: (id) => api(fpath(id, "/teach/pick")) },
+  "teach-pick-nozzle": { label: "Teach pick from nozzle", needs: true, nozzle: true,
+                         run: (id) => api(fpath(id, "/teach/pick"), { tool: feederNozzle }) },
   "teach-prick": { label: "Teach prick", needs: true, drag: true,
                    run: (id) => api(fpath(id, "/teach/prick")) },
+  "teach-prick-nozzle": { label: "Teach prick from nozzle", needs: true, drag: true, nozzle: true,
+                          run: (id) => api(fpath(id, "/teach/prick"), { tool: feederNozzle }) },
   "goto": { label: "Go to pick", needs: true,
             run: (id) => api(fpath(id, "/goto")) },
+  "goto-nozzle": { label: "Go to pick with nozzle", needs: true, nozzle: true,
+                   run: (id) => api(fpath(id, "/goto"), { tool: feederNozzle }) },
   "teach-tray-end": { label: "Teach last part", needs: true, tray: true,
                       run: (id) => api(fpath(id, "/teach/tray-end")) },
+  "teach-tray-end-nozzle": { label: "Teach last part from nozzle", needs: true, tray: true, nozzle: true,
+                             run: (id) => api(fpath(id, "/teach/tray-end"), { tool: feederNozzle }) },
   "feed": { label: "Feed", needs: true, drag: true,
             run: (id) => api(fpath(id, "/feed")) },
   "pick": { label: "Pick", needs: true, nozzle: true,
@@ -1042,7 +1050,7 @@ function renderFeederTable() {
       camBtn("Prick", f.prick ? `Move the camera to ${f.id}'s needle point` : "No needle point (this feeder has none)",
              "/goto-prick", !!f.prick),
     );
-    tr.append(cell(f.id), cell(f.name || "–"), cell(f.bank ? `${f.bank} · ${f.lane ?? "–"}` : "–"),
+    tr.append(cell(f.id), cell(f.name || "–"), cell(f.value || "–"), cell(f.package || "–"), cell(f.bank ? `${f.bank} · ${f.lane ?? "–"}` : "–"),
               cell(f.kind), cell(f.pitch), cell(count),
               cell(loc, "mono"), status, go);
     tr.addEventListener("click", () => selectFeeder(f.id));

@@ -1,5 +1,5 @@
-name: grelay4-low_power-all-pos
-source: grelay4-low_power-all-pos.csv
+name: Chlorinator_PCB_V1.3.1-all
+source: Chlorinator_PCB_V1.3.1-all.pos
 origin: null
 rotation: 0.0
 scale: 1.0
@@ -9,12 +9,64 @@ boards:
   rotation: 0.0
   skip: false
 parts:
+- ref: C17
+  value: 2700uF_50V
+  package: CP_Radial_D22.0mm_P10.00mm_SnapIn
+  x: 24.7525
+  y: 67.0814
+  rotation: 270.0
+  side: bottom
+  skip: true
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C18
+  value: 2700uF_50V
+  package: CP_Radial_D22.0mm_P10.00mm_SnapIn
+  x: 59.8807
+  y: 72.3646
+  rotation: 270.0
+  side: bottom
+  skip: true
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: AE1
+  value: Antenna
+  package: Texas_SWRA117D_2.4GHz_Left
+  x: 82.9307
+  y: 49.2349
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
 - ref: C1
   value: 100nF
   package: C_0805_2012Metric
-  x: 107.5
-  y: -70.94495
-  rotation: 90.0
+  x: 60.5919
+  y: 23.9776
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C2
+  value: 1uF
+  package: C_0805_2012Metric
+  x: 58.9663
+  y: 43.053
+  rotation: 180.0
   side: top
   skip: false
   nozzle: null
@@ -23,10 +75,10 @@ parts:
   speed: 100
   height: null
 - ref: C3
-  value: 10uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 132.48357
-  y: -47.774766
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 67.6531
+  y: 23.9776
   rotation: 270.0
   side: top
   skip: false
@@ -36,11 +88,11 @@ parts:
   speed: 100
   height: null
 - ref: C4
-  value: 100nF
+  value: 8pF
   package: C_0805_2012Metric
-  x: 134.5
-  y: -70.95
-  rotation: 90.0
+  x: 79.4895
+  y: 40.6908
+  rotation: 0.0
   side: top
   skip: false
   nozzle: null
@@ -49,10 +101,10 @@ parts:
   speed: 100
   height: null
 - ref: C5
-  value: 100nF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 146.9625
-  y: -97.0
+  value: 8pF
+  package: C_0805_2012Metric
+  x: 79.5149
+  y: 42.7482
   rotation: 0.0
   side: top
   skip: false
@@ -62,11 +114,11 @@ parts:
   speed: 100
   height: null
 - ref: C6
-  value: 22uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 139.0375
-  y: -56.0
-  rotation: 0.0
+  value: 1uF
+  package: C_0805_2012Metric
+  x: 71.9585
+  y: 37.7282
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -75,10 +127,36 @@ parts:
   speed: 100
   height: null
 - ref: C7
-  value: 100nF
+  value: 2pF
   package: C_0805_2012Metric
-  x: 134.5
-  y: -86.55
+  x: 81.1151
+  y: 50.1904
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C8
+  value: 2pF
+  package: C_0805_2012Metric
+  x: 75.1969
+  y: 50.1904
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C9
+  value: 10nF
+  package: C_0805_2012Metric
+  x: 69.7741
+  y: 37.7282
   rotation: 90.0
   side: top
   skip: false
@@ -87,12 +165,38 @@ parts:
   vision: null
   speed: 100
   height: null
+- ref: C10
+  value: 10uF
+  package: C_0805_2012Metric
+  x: 69.8883
+  y: 53.975
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
 - ref: C11
+  value: 1uF
+  package: C_0805_2012Metric
+  x: 69.8883
+  y: 51.9684
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C12
   value: 100nF
   package: C_0805_2012Metric
-  x: 107.5
-  y: -85.45
-  rotation: 90.0
+  x: 69.9391
+  y: 48.2092
+  rotation: 0.0
   side: top
   skip: false
   nozzle: null
@@ -102,9 +206,9 @@ parts:
   height: null
 - ref: C13
   value: 1uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 118.0
-  y: -95.0375
+  package: C_0805_2012Metric
+  x: 77.8131
+  y: 45.7454
   rotation: 90.0
   side: top
   skip: false
@@ -114,11 +218,11 @@ parts:
   speed: 100
   height: null
 - ref: C14
-  value: 1uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 105.378233
-  y: -98.643029
-  rotation: 180.0
+  value: 10nF
+  package: C_0805_2012Metric
+  x: 75.7811
+  y: 45.7454
+  rotation: 90.0
   side: top
   skip: false
   nozzle: null
@@ -127,36 +231,10 @@ parts:
   speed: 100
   height: null
 - ref: C15
-  value: 8pF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 105.883846
-  y: -106.234634
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C16
-  value: 8pF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 108.9375
-  y: -109.0
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C17
-  value: 10nF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 105.378233
-  y: -100.763029
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 64.0361
+  y: 43.942
   rotation: 0.0
   side: top
   skip: false
@@ -165,12 +243,12 @@ parts:
   vision: null
   speed: 100
   height: null
-- ref: C18
-  value: 2pF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 117.7025
-  y: -112.20308
-  rotation: 180.0
+- ref: C16
+  value: 1uF
+  package: C_0805_2012Metric
+  x: 67.6785
+  y: 37.7444
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -179,10 +257,10 @@ parts:
   speed: 100
   height: null
 - ref: C19
-  value: 2pF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 117.6575
-  y: -105.83308
+  value: 10nF
+  package: C_0805_2012Metric
+  x: 33.0454
+  y: 42.6795
   rotation: 180.0
   side: top
   skip: false
@@ -192,140 +270,10 @@ parts:
   speed: 100
   height: null
 - ref: C20
-  value: 10uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 121.175
-  y: -93.886475
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C21
-  value: 100nF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 117.0
-  y: -99.599504
-  rotation: 270.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C22
-  value: 1uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 120.2
-  y: -98.699504
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C23
-  value: 1uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 112.95
-  y: -105.713029
-  rotation: 0.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C24
   value: 10nF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 112.9175
-  y: -107.833029
-  rotation: 0.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C25
-  value: 100nF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 114.2625
-  y: -94.799504
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C26
-  value: 1uF
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 105.375
-  y: -96.563029
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C27
-  value: DNP
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 135.9
-  y: -95.7
-  rotation: 0.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: C28
-  value: DNP
-  package: C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
-  x: 139.725
-  y: -95.7
-  rotation: 180.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: D2
-  value: 1N4148W
-  package: D_SOD-123
-  x: 146.0
-  y: -92.0
-  rotation: 270.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: L2
-  value: 2nH
-  package: L_0805_2012Metric
-  x: 116.675
-  y: -108.935799
+  package: C_0805_2012Metric
+  x: 54.3052
+  y: 67.9525
   rotation: 90.0
   side: top
   skip: false
@@ -334,11 +282,102 @@ parts:
   vision: null
   speed: 100
   height: null
-- ref: L3
-  value: 2.2nH
-  package: L_0805_2012Metric
-  x: 120.238539
-  y: -100.548166
+- ref: C21
+  value: 10nF
+  package: C_0805_2012Metric
+  x: 49.1759
+  y: 43.5267
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C22
+  value: 10nF
+  package: C_0805_2012Metric
+  x: 38.1254
+  y: 67.9373
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C23
+  value: "1\xB5F_100V"
+  package: C_0805_2012Metric
+  x: 57.1754
+  y: 77.6045
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C24
+  value: "1\xB5F_100V"
+  package: C_0805_2012Metric
+  x: 42.0624
+  y: 78.3411
+  rotation: 45.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C25
+  value: 4.7uF
+  package: C_0805_2012Metric
+  x: 16.8277
+  y: 22.352
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C26
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 18.8597
+  y: 22.352
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C27
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 5.8803
+  y: 22.1488
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C28
+  value: 10uF
+  package: C_0805_2012Metric
+  x: 20.8511
+  y: 29.7688
   rotation: 180.0
   side: top
   skip: false
@@ -347,11 +386,869 @@ parts:
   vision: null
   speed: 100
   height: null
+- ref: C29
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 20.8663
+  y: 27.6606
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C30
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 24.4731
+  y: 31.9532
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C31
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 26.4035
+  y: 25.146
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C32
+  value: 4.7uF
+  package: C_0805_2012Metric
+  x: 30.7594
+  y: 25.7225
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C33
+  value: 1uF
+  package: C_0805_2012Metric
+  x: 28.6895
+  y: 18.542
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C34
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 32.7914
+  y: 25.7377
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C35
+  value: 2.2uF
+  package: C_0805_2012Metric
+  x: 28.3566
+  y: 51.8489
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C36
+  value: 2.2uF
+  package: C_0805_2012Metric
+  x: 41.3895
+  y: 22.7736
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C37
+  value: 22uF
+  package: C_1206_3216Metric
+  x: 2.3637
+  y: 46.7314
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C38
+  value: 10uF
+  package: C_0805_2012Metric
+  x: 4.8506
+  y: 48.4199
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C39
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 27.2644
+  y: 46.6673
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C40
+  value: 100nF
+  package: C_0805_2012Metric
+  x: 46.8505
+  y: 21.5442
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C41
+  value: 22uF
+  package: C_1206_3216Metric
+  x: 28.3077
+  y: 39.8347
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C42
+  value: 33uF
+  package: C_0805_2012Metric
+  x: 52.5045
+  y: 17.907
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C43
+  value: 22uF
+  package: C_1206_3216Metric
+  x: 28.3058
+  y: 42.2223
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C44
+  value: 33uF
+  package: C_0805_2012Metric
+  x: 52.5045
+  y: 15.748
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C45
+  value: 33uF
+  package: C_0805_2012Metric
+  x: 52.5147
+  y: 13.6652
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C46
+  value: "1\xB5F_100V"
+  package: C_0805_2012Metric
+  x: 24.5137
+  y: 63.1698
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C47
+  value: "1\xB5F_100V"
+  package: C_0805_2012Metric
+  x: 61.3031
+  y: 67.9196
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C48
+  value: 100nF_100V
+  package: C_0805_2012Metric
+  x: 24.5391
+  y: 61.1378
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: C49
+  value: 100nF_100V
+  package: C_0805_2012Metric
+  x: 59.2691
+  y: 67.9116
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: D1
+  value: C503B-BAN-CZ0A0452
+  package: LED_D5.0mm
+  x: 72.0981
+  y: 66.9544
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: D2
+  value: SK810-3G
+  package: D_SMC
+  x: 10.8333
+  y: 67.818
+  rotation: 135.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: D3
+  value: SK810-3G
+  package: D_SMC
+  x: 15.1767
+  y: 55.7022
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: D4
+  value: 1N4148W
+  package: D_SOD-123
+  x: 8.2171
+  y: 40.9702
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J1
+  value: TEMP
+  package: FlowTemp
+  x: 19.0141
+  y: 10.3878
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J2
+  value: FLOW
+  package: FlowTemp
+  x: 22.1641
+  y: 8.3628
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J3
+  value: 3.3V
+  package: FlowTemp
+  x: 25.2891
+  y: 6.3628
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J4
+  value: GND
+  package: FlowTemp
+  x: 28.4391
+  y: 4.3878
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J5
+  value: PROG_Conn
+  package: PinHeader_1x04_P2.54mm_Vertical
+  x: 68.8723
+  y: 15.0622
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J6
+  value: T
+  package: TestPoint_Pad_D2.5mm
+  x: 76.5177
+  y: 11.3284
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J7
+  value: T
+  package: TestPoint_Pad_D2.5mm
+  x: 73.9523
+  y: 18.7452
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J8
+  value: T
+  package: TestPoint_Pad_D2.5mm
+  x: 71.4377
+  y: 11.3284
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J9
+  value: T
+  package: TestPoint_Pad_D2.5mm
+  x: 68.8469
+  y: 18.7452
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J10
+  value: OLED_Display
+  package: PinHeader_1x04_P2.54mm_Vertical
+  x: 68.0087
+  y: 33.5788
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J11
+  value: GND
+  package: TESTPAD_28V
+  x: 5.3723
+  y: 57.4548
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J12
+  value: 28V
+  package: TESTPAD_28V
+  x: 5.4485
+  y: 50.8762
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J13
+  value: RED
+  package: TestPoint_THTPad_4.0x4.0mm_Drill2.0mm
+  x: 60.3633
+  y: 86.233
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J14
+  value: RED
+  package: TestPoint_THTPad_4.0x4.0mm_Drill2.0mm
+  x: 28.5879
+  y: 86.233
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J15
+  value: BLK
+  package: TestPoint_THTPad_4.0x4.0mm_Drill2.0mm
+  x: 44.9201
+  y: 83.439
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J16
+  value: TEST_PIN
+  package: TestPoint_THTPad_2.0x2.0mm_Drill1.0mm
+  x: 2.7053
+  y: 36.1696
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J17
+  value: SALT
+  package: TestPoint_Pad_2.0x2.0mm
+  x: 2.7053
+  y: 33.0962
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J18
+  value: METER
+  package: TestPoint_Pad_2.0x2.0mm
+  x: 2.7053
+  y: 30.0228
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: J19
+  value: TEST_PIN
+  package: TestPoint_THTPad_2.0x2.0mm_Drill1.0mm
+  x: 2.7053
+  y: 26.9494
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: JP1
+  value: I2C
+  package: SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm_NumberLabels
+  x: 65.4433
+  y: 30.4292
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: JP2
+  value: I2C
+  package: SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm_NumberLabels
+  x: 71.0313
+  y: 33.5026
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: JP4
+  value: Solder_Bridge
+  package: SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm_NumberLabels
+  x: 10.1983
+  y: 21.239
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: K1
+  value: EC2-12NU
+  package: Relay_DPDT_Kemet_EC2_NJ
+  x: 5.8626
+  y: 38.2959
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: L1
+  value: 2nH
+  package: L_0805_2012Metric
+  x: 78.1053
+  y: 49.2344
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: L2
+  value: 2.2nH
+  package: L_0805_2012Metric
+  x: 69.8629
+  y: 50.0888
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: L3
+  value: 22uH
+  package: INDPM7973X540N
+  x: 21.3716
+  y: 46.7689
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: L4
+  value: 10uH
+  package: BMRF00060630100MA1
+  x: 45.3773
+  y: 15.3924
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q1
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 36.6268
+  y: 36.1771
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q2
+  value: IPD135N08N3GATMA1
+  package: TO-252-2
+  x: 36.3437
+  y: 52.7397
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q3
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 57.3176
+  y: 57.8543
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q4
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 39.1723
+  y: 62.3747
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q5
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 46.6829
+  y: 41.3931
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q6
+  value: GSFD6959
+  package: TO-252-2
+  x: 52.4704
+  y: 79.3933
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q7
+  value: IPD135N08N3GATMA1
+  package: TO-252-2
+  x: 47.2126
+  y: 52.8757
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q8
+  value: GSFD6959
+  package: TO-252-2
+  x: 36.4684
+  y: 81.9079
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q9
+  value: 2N7002K
+  package: SOT-23
+  x: 14.9379
+  y: 34.0337
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q10
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 37.2364
+  y: 40.1903
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q11
+  value: PMBTA92
+  package: SOT-23-3
+  x: 32.1818
+  y: 67.9779
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q12
+  value: MMBTA06LT1G
+  package: SOT-23-3
+  x: 62.0014
+  y: 54.9731
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: Q13
+  value: PMBTA92
+  package: SOT-23-3
+  x: 48.4886
+  y: 64.0663
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
 - ref: R1
-  value: 1K2
+  value: 330_Ohm
   package: R_0805_2012Metric
-  x: 106.5
-  y: -58.5875
+  x: 25.3621
+  y: 10.414
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R2
+  value: 10K
+  package: R_0805_2012Metric
+  x: 22.1363
+  y: 12.446
   rotation: 270.0
   side: top
   skip: false
@@ -363,9 +1260,9 @@ parts:
 - ref: R3
   value: 10K
   package: R_0805_2012Metric
-  x: 105.0
-  y: -70.9125
-  rotation: 90.0
+  x: 18.9867
+  y: 14.3256
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -374,11 +1271,11 @@ parts:
   speed: 100
   height: null
 - ref: R4
-  value: 1K2
+  value: 10K
   package: R_0805_2012Metric
-  x: 135.0
-  y: -58.5875
-  rotation: 270.0
+  x: 64.4273
+  y: 46.2788
+  rotation: 180.0
   side: top
   skip: false
   nozzle: null
@@ -389,9 +1286,22 @@ parts:
 - ref: R5
   value: 10K
   package: R_0805_2012Metric
-  x: 137.0
-  y: -70.9125
-  rotation: 90.0
+  x: 60.6173
+  y: 27.432
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R6
+  value: 10K
+  package: R_0805_2012Metric
+  x: 67.6785
+  y: 27.4574
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -400,10 +1310,10 @@ parts:
   speed: 100
   height: null
 - ref: R7
-  value: 10K
+  value: 240_Ohm_1/4W
   package: R_0805_2012Metric
-  x: 137.0
-  y: -86.4125
+  x: 72.0981
+  y: 61.8236
   rotation: 90.0
   side: top
   skip: false
@@ -413,10 +1323,23 @@ parts:
   speed: 100
   height: null
 - ref: R8
-  value: 1K2
+  value: 2K2
   package: R_0805_2012Metric
-  x: 106.550353
-  y: -74.5875
+  x: 57.5439
+  y: 34.4424
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R9
+  value: 2K2
+  package: R_0805_2012Metric
+  x: 62.9033
+  y: 37.1602
   rotation: 270.0
   side: top
   skip: false
@@ -428,34 +1351,8 @@ parts:
 - ref: R10
   value: 10K
   package: R_0805_2012Metric
-  x: 105.0
-  y: -85.5875
-  rotation: 90.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: R11
-  value: 1K2
-  package: R_0805_2012Metric
-  x: 134.5
-  y: -74.5875
-  rotation: 270.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: R13
-  value: 10K
-  package: R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
-  x: 121.15
-  y: -96.05
+  x: 36.8554
+  y: 33.5101
   rotation: 180.0
   side: top
   skip: false
@@ -464,12 +1361,51 @@ parts:
   vision: null
   speed: 100
   height: null
+- ref: R11
+  value: 100K
+  package: R_0805_2012Metric
+  x: 39.624
+  y: 36.1517
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R12
+  value: 39K
+  package: R_0805_2012Metric
+  x: 40.7416
+  y: 42.6795
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R13
+  value: '100'
+  package: R_0805_2012Metric
+  x: 32.8168
+  y: 36.1517
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
 - ref: R14
-  value: 240 Ohm 1/4W
-  package: R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
-  x: 122.05
-  y: -104.799504
-  rotation: 270.0
+  value: 470K
+  package: R_0805_2012Metric
+  x: 33.0473
+  y: 44.6861
+  rotation: 0.0
   side: top
   skip: false
   nozzle: null
@@ -479,9 +1415,9 @@ parts:
   height: null
 - ref: R15
   value: 10K
-  package: R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
-  x: 111.45
-  y: -92.8
+  package: R_0805_2012Metric
+  x: 57.9882
+  y: 55.0239
   rotation: 180.0
   side: top
   skip: false
@@ -491,23 +1427,10 @@ parts:
   speed: 100
   height: null
 - ref: R16
-  value: 10K
-  package: R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
-  x: 106.9
-  y: -93.1
-  rotation: 0.0
-  side: top
-  skip: false
-  nozzle: null
-  feeder: null
-  vision: null
-  speed: 100
-  height: null
-- ref: R17
-  value: '0'
+  value: 100K
   package: R_0805_2012Metric
-  x: 136.8025
-  y: -98.5125
+  x: 60.3656
+  y: 57.8035
   rotation: 90.0
   side: top
   skip: false
@@ -516,11 +1439,24 @@ parts:
   vision: null
   speed: 100
   height: null
-- ref: R18
-  value: '0'
+- ref: R17
+  value: 10K
   package: R_0805_2012Metric
-  x: 138.7775
-  y: -98.475
+  x: 44.4754
+  y: 62.3391
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R18
+  value: 100K
+  package: R_0805_2012Metric
+  x: 42.2711
+  y: 62.5252
   rotation: 90.0
   side: top
   skip: false
@@ -530,11 +1466,11 @@ parts:
   speed: 100
   height: null
 - ref: R19
-  value: 5K1
+  value: 10K
   package: R_0805_2012Metric
-  x: 138.0
-  y: -105.0
-  rotation: 180.0
+  x: 43.9397
+  y: 39.1071
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -543,11 +1479,11 @@ parts:
   speed: 100
   height: null
 - ref: R20
-  value: 5K1
+  value: 100K
   package: R_0805_2012Metric
-  x: 143.8
-  y: -96.1
-  rotation: 90.0
+  x: 46.6575
+  y: 38.3451
+  rotation: 0.0
   side: top
   skip: false
   nozzle: null
@@ -556,11 +1492,11 @@ parts:
   speed: 100
   height: null
 - ref: R21
-  value: '330'
+  value: 27K
   package: R_0805_2012Metric
-  x: 134.37
-  y: -55.47
-  rotation: 180.0
+  x: 56.0578
+  y: 62.468
+  rotation: 90.0
   side: top
   skip: false
   nozzle: null
@@ -568,11 +1504,50 @@ parts:
   vision: null
   speed: 100
   height: null
-- ref: SW5
-  value: RESET
-  package: SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS
-  x: 129.0
-  y: -95.0
+- ref: R22
+  value: 12K
+  package: R_0805_2012Metric
+  x: 56.4134
+  y: 67.976
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R23
+  value: 39K
+  package: R_0805_2012Metric
+  x: 42.9745
+  y: 42.7139
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R24
+  value: '100'
+  package: R_0805_2012Metric
+  x: 55.3212
+  y: 65.1331
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R25
+  value: '100'
+  package: R_0805_2012Metric
+  x: 44.9557
+  y: 44.6443
   rotation: 270.0
   side: top
   skip: false
@@ -581,12 +1556,363 @@ parts:
   vision: null
   speed: 100
   height: null
-- ref: SW6
+- ref: R26
+  value: 27K
+  package: R_0805_2012Metric
+  x: 36.0426
+  y: 61.5771
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R27
+  value: 12K
+  package: R_0805_2012Metric
+  x: 40.1066
+  y: 67.9119
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R28
+  value: 470K
+  package: R_0805_2012Metric
+  x: 49.1994
+  y: 45.4825
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R29
+  value: '100'
+  package: R_0805_2012Metric
+  x: 39.0906
+  y: 65.2347
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R30
+  value: 10K
+  package: R_0805_2012Metric
+  x: 14.8719
+  y: 30.3784
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R31
+  value: 300_Ohm
+  package: R_0805_2012Metric
+  x: 7.8869
+  y: 22.1488
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R32
+  value: 7.5_Ohm_0.5_W
+  package: R_0805_2012Metric
+  x: 20.9171
+  y: 22.3793
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R33
+  value: 100_Ohm
+  package: R_0805_2012Metric
+  x: 28.6895
+  y: 21.9202
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R34
+  value: 47_Ohm
+  package: R_0805_2012Metric
+  x: 4.9291
+  y: 44.3438
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R35
+  value: 10K2
+  package: R_0805_2012Metric
+  x: 30.795
+  y: 46.6165
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R36
+  value: 10K2
+  package: R_0805_2012Metric
+  x: 46.8251
+  y: 25.3917
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R37
+  value: 143K
+  package: R_0805_2012Metric
+  x: 28.9408
+  y: 44.5083
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R38
+  value: 31K6
+  package: R_0805_2012Metric
+  x: 49.1873
+  y: 24.577
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R39
+  value: 220K
+  package: R_0805_2012Metric
+  x: 35.9918
+  y: 43.7463
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R40
+  value: 270K
+  package: R_0805_2012Metric
+  x: 34.036
+  y: 39.9363
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R41
+  value: 47K
+  package: R_0805_2012Metric
+  x: 31.877
+  y: 65.3109
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R42
+  value: 150K
+  package: R_0805_2012Metric
+  x: 35.5346
+  y: 67.9525
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R43
+  value: 100K
+  package: R_0805_2012Metric
+  x: 32.1564
+  y: 62.7963
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R44
+  value: 220K
+  package: R_0805_2012Metric
+  x: 57.7596
+  y: 51.0615
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R45
+  value: 270K
+  package: R_0805_2012Metric
+  x: 62.0014
+  y: 51.8489
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R46
+  value: 47K
+  package: R_0805_2012Metric
+  x: 51.9176
+  y: 66.0983
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R47
+  value: 150K
+  package: R_0805_2012Metric
+  x: 49.4792
+  y: 67.8255
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: R48
+  value: 100K
+  package: R_0805_2012Metric
+  x: 47.5742
+  y: 59.1133
+  rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: SW1
+  value: RESET
+  package: SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS
+  x: 57.9757
+  y: 46.2534
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: SW2
+  value: MORE
+  package: SW_B3WN-6002
+  x: 54.8261
+  y: 25.4508
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: SW3
+  value: LESS
+  package: SW_B3WN-6002
+  x: 74.0031
+  y: 25.4508
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: SW4
   value: Boot
   package: SW_Tactile_SPST_NO_Straight_CK_PTS636Sx25SMTRLFS
-  x: 97.8
-  y: -94.0
+  x: 55.9437
+  y: 39.3192
   rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U1
+  value: ESP32-C3FH4X
+  package: QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm
+  x: 70.0909
+  y: 43.1934
+  rotation: 270.0
   side: top
   skip: false
   nozzle: null
@@ -595,11 +1921,11 @@ parts:
   speed: 100
   height: null
 - ref: U2
-  value: AMS1117-3.3
-  package: SOT-223-3_TabPin2
-  x: 138.0
-  y: -49.85
-  rotation: 270.0
+  value: SBR15U100CTL-13
+  package: TO-252-2
+  x: 20.3795
+  y: 76.7024
+  rotation: 45.0
   side: top
   skip: false
   nozzle: null
@@ -608,11 +1934,76 @@ parts:
   speed: 100
   height: null
 - ref: U3
-  value: ESP32-C3FH4X
-  package: QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm
-  x: 110.925
-  y: -99.903029
+  value: REF2033
+  package: SOT-23-5
+  x: 24.4618
+  y: 28.6766
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U4
+  value: INA240A1D
+  package: SOIC-8_3.9x4.9mm_P1.27mm
+  x: 24.8033
+  y: 20.3342
+  rotation: 90.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U5
+  value: MCP3221A5T-E/OT
+  package: SOT-23-5
+  x: 31.9532
+  y: 21.8261
+  rotation: 0.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U6
+  value: LMR51625XFDDCR
+  package: DDC0006A-MFG
+  x: 27.9502
+  y: 49.3241
   rotation: 180.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U7
+  value: LMR51625XFDDCR
+  package: DDC0006A-MFG
+  x: 43.9549
+  y: 22.3672
+  rotation: 270.0
+  side: top
+  skip: false
+  nozzle: null
+  feeder: null
+  vision: null
+  speed: 100
+  height: null
+- ref: U8
+  value: AMS1117-5.0
+  package: SOT-223-3_TabPin2
+  x: 10.312
+  y: 47.4547
+  rotation: 0.0
   side: top
   skip: false
   nozzle: null
@@ -623,9 +2014,9 @@ parts:
 - ref: Y1
   value: 40MHz
   package: OSC_XRCGB40M000F1S1BR0
-  x: 109.4125
-  y: -106.463029
-  rotation: 90.0
+  x: 76.4659
+  y: 42.1184
+  rotation: 180.0
   side: top
   skip: false
   nozzle: null

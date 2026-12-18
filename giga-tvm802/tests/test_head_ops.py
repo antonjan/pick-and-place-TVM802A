@@ -83,12 +83,22 @@ def test_head_for_nozzle_and_prick(tmp_path):
     assert (x, y) == pytest.approx((80.0 + 50.0, 40.0 - 12.0))
 
 
+def test_tool_point_is_the_inverse_of_head_for(tmp_path):
+    head = HeadOps(None, calibration(), HeadConfig(), FeederStore(tmp_path / "f.yaml"))
+    hx, hy = head.head_for(2, (100.0, 50.0))
+    assert head.tool_point(2, (hx, hy)) == pytest.approx((100.0, 50.0))
+    assert head.tool_point(1, (60.0, 30.0)) == pytest.approx((60.0 - 42.0, 30.0 - 3.0))
+    assert head.tool_point("prick", (80.0, 40.0)) == pytest.approx((80.0 - 50.0, 40.0 + 12.0))
+
+
 def test_not_calibrated(tmp_path):
     head = HeadOps(None, Calibration(), HeadConfig(), FeederStore(tmp_path / "f.yaml"))
     with pytest.raises(NotCalibrated):
         head.head_for(1, (0, 0))
     with pytest.raises(NotCalibrated):
         head.head_for("prick", (0, 0))
+    with pytest.raises(NotCalibrated):
+        head.tool_point(2, (0, 0))
     assert issubclass(NotCalibrated, MachineError)
     assert issubclass(PickError, MachineError)
 

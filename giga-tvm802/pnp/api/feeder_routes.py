@@ -6,6 +6,7 @@ import contextlib
 import dataclasses
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -73,6 +74,12 @@ class ResetReq(BaseModel):
 
 class InspectReq(BaseModel):
     nozzle: int
+
+
+class ToolReq(BaseModel):
+    """Optional body of the teach and goto routes: "camera" (the default) or a nozzle, 1 or 2."""
+
+    tool: Any = "camera"  # validated by tool_no (anything else is a 400, not a 422)
 
 
 @contextlib.contextmanager
@@ -154,6 +161,19 @@ def add_feeder_routes(app: FastAPI, machine, feeders_path: Path) -> None:
             raise HTTPException(400, "nozzle must be 1 or 2")
         return n
 
+    def tool_no(req: ToolReq) -> int | None:
+        """The nozzle a teach or goto body names (None = the down camera); anything else is a 400."""
+        if req.tool == "camera":
+            return None
+        if type(req.tool) is int and req.tool in (1, 2):
+            return req.tool
+        raise HTTPException(400, 'tool must be "camera", 1 or 2')
+
+    def taught_point(nozzle: int | None) -> tuple[float, float]:
+        """The point a teach records: the down camera centre, or the world point under the nozzle."""
+        x, y = head_xy()
+        return (x, y) if nozzle is None else head.tool_point(nozzle, (x, y))
+
     def get_feeder(id: str) -> Feeder:
         with _mapped():
             return store.get(id)
@@ -201,49 +221,58 @@ def add_feeder_routes(app: FastAPI, machine, feeders_path: Path) -> None:
         return {"ok": True}
 
     @app.post("/api/feeders/{id}/teach/pick")
-    async def teach_pick(id: str):
+    async def teach_pick(id: str, req: ToolReq = ToolReq()):
+        """Record the pick point: the camera centre, or the point under nozzle 1 or 2 (body {"tool": ...})."""
         feeder = get_feeder(id)
+        nozzle = tool_no(req)
         need_homed()
         idle()
-        x, y = head_xy()
-        changes = {"pick": (x, y)}
-        if feeder.kind in ("strip", "tray"):
-            changes["count"] = 0
-        updated = dataclasses.replace(feeder, **changes)
         with _mapped():
+            x, y = taught_point(nozzle)
+            changes = {"pick": (x, y)}
+            if feeder.kind in ("strip", "tray"):
+                changes["count"] = 0
+            updated = dataclasses.replace(feeder, **changes)
             store.upsert(updated)
         return feeder_json(updated)
 
     @app.post("/api/feeders/{id}/teach/prick")
-    async def teach_prick(id: str):
+    async def teach_prick(id: str, req: ToolReq = ToolReq()):
         feeder = get_feeder(id)
+        nozzle = tool_no(req)
         need_homed()
         idle()
-        x, y = head_xy()
-        updated = dataclasses.replace(feeder, prick=(x, y))
         with _mapped():
+            x, y = taught_point(nozzle)
+            updated = dataclasses.replace(feeder, prick=(x, y))
             store.upsert(updated)
         return feeder_json(updated)
 
     @app.post("/api/feeders/{id}/teach/tray-end")
-    async def teach_tray_end(id: str):
+    async def teach_tray_end(id: str, req: ToolReq = ToolReq()):
         feeder = get_feeder(id)
+        nozzle = tool_no(req)
         if feeder.kind != "tray":
             raise HTTPException(409, f"feeder {id} is not a tray feeder")
         need_homed()
         idle()
-        x, y = head_xy()
-        updated = dataclasses.replace(feeder, tray_end=(x, y))
         with _mapped():
+            x, y = taught_point(nozzle)
+            updated = dataclasses.replace(feeder, tray_end=(x, y))
             store.upsert(updated)
         return feeder_json(updated)
 
     @app.post("/api/feeders/{id}/goto")
-    async def goto(id: str):
+    async def goto(id: str, req: ToolReq = ToolReq()):
+        """Move the camera to the pick location, or (body {"tool": 1 | 2}) the nozzle over it."""
         feeder = get_feeder(id)
+        nozzle = tool_no(req)
         idle()
         x, y = feeder.pick_location()
         with _mapped():
+            if nozzle is not None:
+                reach(nozzle, (x, y))
+                x, y = head.head_for(nozzle, (x, y))
             pos = await machine.move_to(x=x, y=y)
         return {"position": pos}
 

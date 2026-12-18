@@ -64,14 +64,57 @@ def test_drag_pick_location_fixed_and_feed_flags():
 
 @pytest.mark.parametrize("bad, msg", [
     (dict(kind="bogus"), "kind"),
-    (dict(pitch=0), "pitch"),
+    (dict(pitch=-1), "negative"),
+    (dict(pitch=float("nan")), "pitch"),
     (dict(direction=(0, 0)), "direction"),
     (dict(kind="drag", prick=None), "prick"),
+    (dict(kind="drag", prick=(1, 1), pitch=0), "pitch must be > 0"),
+    (dict(kind="drag", prick=(1, 1), pitch=-2), "negative"),
+    (dict(kind="drag", prick=(1, 1), pitch=float("nan")), "pitch"),
 ])
 def test_validate_errors(bad, msg):
     f = strip(**bad)
     with pytest.raises(ValueError, match=msg):
         f.validate()
+
+
+def test_strip_pitch_zero_is_hand_fed_same_spot():
+    f = strip(pitch=0.0, capacity=3)
+    f.validate()
+    assert f.pick_location() == pytest.approx((100.0, 50.0))
+    for expected in range(1, 4):
+        f.after_pick()
+        assert f.pick_location() == pytest.approx((100.0, 50.0))
+        assert f.count == expected
+    assert f.drag_vector() == pytest.approx((0.0, 0.0))
+
+
+def test_strip_pitch_zero_remaining_counts_down():
+    f = strip(pitch=0.0, capacity=2)
+    assert f.remaining() == 2
+    f.after_pick()
+    assert f.remaining() == 1
+    f.after_pick()
+    f.after_pick()
+    assert f.remaining() == 0
+
+
+def test_strip_pitch_zero_round_trips_through_store(tmp_path):
+    path = tmp_path / "f.yaml"
+    FeederStore(path).upsert(strip(id="H1", pitch=0.0, capacity=None))
+    again = FeederStore(path).get("H1")
+    assert again.kind == "strip" and again.pitch == 0.0
+    assert again.pick_location() == pytest.approx((100.0, 50.0))
+
+
+def test_drag_pitch_zero_refused(tmp_path):
+    f = Feeder(id="D1", kind="drag", pick=(100.0, 50.0), direction=(1, 0), pitch=0, prick=(80.0, 40.0))
+    with pytest.raises(ValueError, match="drag feeder: pitch must be > 0"):
+        f.validate()
+    store = FeederStore(tmp_path / "f.yaml")
+    with pytest.raises(ValueError, match="pitch must be > 0"):
+        store.upsert(f)
+    assert store.all() == []
 
 
 def test_store_round_trip(tmp_path):

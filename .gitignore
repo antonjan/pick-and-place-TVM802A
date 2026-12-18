@@ -1,0 +1,41 @@
+# Python virtual environments (recreate with: python -m venv .venv && .venv/bin/pip install -e .)
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python build and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+*.swp
+
+# FreeCAD backup files
+*.FCBak
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code: personal settings (launch.json is shared)
+.claude/settings.local.json

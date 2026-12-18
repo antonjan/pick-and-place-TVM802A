@@ -19,7 +19,7 @@ limits:
   # than first measured). The Left limit switch still stops the head beyond that.
   # Y sits 2 mm inside its measured end; both maximums ~1 mm inside home.
   x: [-120.0, 299.0]
-  y: [-75.0, 350.5]
+  y: [-90.0, 350.5]
   # How far each nozzle may go down from Z 0 (both tips level), in mm. Measured on the
   # machine 2026-11-13: 9.5 mm is the absolute lowest for each nozzle. Z has NO limit
   # switch; going further makes the seesaw motor skip steps (then re-level and press

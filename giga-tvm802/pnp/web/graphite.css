@@ -1,129 +1,117 @@
 /*
- * Graphite 1.0.0, CSS mirror of assets/tokens.json for web and desktop webviews.
+ * Giga neumorphic tokens for the TVM802 UI.
  * This file is the only place in the app's CSS that holds raw colours, font sizes,
- * radii and durations. Do not edit a value here without changing tokens.json first.
+ * radii, shadows and durations. The look is light soft UI: every surface is the
+ * same cool grey as the page, lit from the top-left, with near-black type and one
+ * red → crimson → black gradient reserved for primary actions, active states and data.
+ *
+ * The style is light-only by design (a dark version would be a different style),
+ * so there is no theme switch. The old Graphite token names are kept, mapped onto
+ * the Giga palette, so every rule in styles.css keeps working.
  */
 
-/* Dark is the primary theme. It is the default, and it is forced by data-theme="dark". */
-:root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --canvas: #0e0f11;
-  --surface: #17181b;
-  --raised: #1d1f23;
-  --hover: #23252a;
-  --pressed: #2a2d33;
-  --border-subtle: #26282d;
-  --border: #33363c;
-  --border-strong: #474b53;
-  --text: #e6e7ea;
-  --text-secondary: #a0a3ab;
-  --text-muted: #8b8e96;
-  --text-disabled: #6c6f77;
-  --accent: #7b89ff;
-  --accent-fill: #4f5ef5;
-  --accent-fill-hover: #5b6cff;
-  --accent-fill-pressed: #4452db;
-  --accent-subtle: #1b1f3d;
-  --on-accent: #ffffff;
-  --success: #3fb97a;
-  --success-subtle: #12281d;
-  --warning: #e5a63b;
-  --warning-subtle: #2c2210;
-  --danger: #f0566a;
-  --danger-fill: #d0364b;
-  --danger-subtle: #30141a;
-  --on-danger: #ffffff;
-  --scrim: #00000099;
-  --shadow-popover: 0 8px 24px #00000066;
-}
-
-/* Light follows the OS unless the user chose Dark. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-
-    --canvas: #fafafb;
-    --surface: #ffffff;
-    --raised: #ffffff;
-    --hover: #f0f1f3;
-    --pressed: #e6e7ea;
-    --border-subtle: #e6e7ea;
-    --border: #d5d7dc;
-    --border-strong: #b4b7be;
-    --text: #17181b;
-    --text-secondary: #50535b;
-    --text-muted: #6c6f77;
-    --text-disabled: #878b93;
-    --accent: #4352e0;
-    --accent-fill: #4f5ef5;
-    --accent-fill-hover: #4452db;
-    --accent-fill-pressed: #3a46c2;
-    --accent-subtle: #eceeff;
-    --on-accent: #ffffff;
-    --success: #17753f;
-    --success-subtle: #e6f5ec;
-    --warning: #946200;
-    --warning-subtle: #fbf1dc;
-    --danger: #bc283e;
-    --danger-fill: #d0364b;
-    --danger-subtle: #fce9ec;
-    --on-danger: #ffffff;
-    --scrim: #00000066;
-    --shadow-popover: 0 8px 24px #17181b29;
-  }
-}
-
-:root[data-theme="light"] {
+:root {
   color-scheme: light;
 
-  --canvas: #fafafb;
-  --surface: #ffffff;
-  --raised: #ffffff;
-  --hover: #f0f1f3;
-  --pressed: #e6e7ea;
-  --border-subtle: #e6e7ea;
-  --border: #d5d7dc;
-  --border-strong: #b4b7be;
-  --text: #17181b;
-  --text-secondary: #50535b;
-  --text-muted: #6c6f77;
-  --text-disabled: #878b93;
-  --accent: #4352e0;
-  --accent-fill: #4f5ef5;
-  --accent-fill-hover: #4452db;
-  --accent-fill-pressed: #3a46c2;
-  --accent-subtle: #eceeff;
-  --on-accent: #ffffff;
-  --success: #17753f;
-  --success-subtle: #e6f5ec;
-  --warning: #946200;
-  --warning-subtle: #fbf1dc;
-  --danger: #bc283e;
-  --danger-fill: #d0364b;
-  --danger-subtle: #fce9ec;
-  --on-danger: #ffffff;
-  --scrim: #00000066;
-  --shadow-popover: 0 8px 24px #17181b29;
-}
+  /* ---- Giga palette ---- */
+  --neu-bg: #e3e6eb;
+  --neu-surface-top: #e9ecf0;
+  --neu-surface-btm: #dee1e6;
+  --neu-well: #d7dbe1;
 
-:root {
-  /* Type */
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --neu-shadow-dark: rgba(132, 141, 158, 0.55);
+  --neu-shadow-soft: rgba(132, 141, 158, 0.38);
+  --neu-hilite: rgba(255, 255, 255, 0.95);
+  --neu-hilite-edge: rgba(255, 255, 255, 0.75);
+
+  --neu-red-hot: #ff4b3e;
+  --neu-red: #d9121f;
+  --neu-ink: #1a1b1f;
+  --neu-grad: linear-gradient(180deg, var(--neu-red-hot) 0%, var(--neu-red) 50%, var(--neu-ink) 100%);
+  --neu-grad-diag: linear-gradient(225deg, var(--neu-red-hot) 0%, var(--neu-red) 45%, var(--neu-ink) 100%);
+  --neu-grad-h: linear-gradient(90deg, var(--neu-ink) 0%, var(--neu-red) 60%, var(--neu-red-hot) 100%);
+  --neu-glow: 0 8px 20px rgba(217, 18, 31, 0.30);
+  --neu-glow-sm: 0 4px 12px rgba(217, 18, 31, 0.28);
+
+  /* Surfaces as gradients (raised = light top-left, well = shaded top-left) */
+  --neu-face: linear-gradient(145deg, var(--neu-surface-top), var(--neu-surface-btm));
+  --neu-face-well: linear-gradient(145deg, var(--neu-well), var(--neu-bg));
+
+  /* Elevation recipes, from big cards down to small controls */
+  --neu-raised:
+    -10px -10px 22px var(--neu-hilite),
+    12px 14px 28px var(--neu-shadow-dark),
+    inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-raised-md:
+    -7px -7px 16px var(--neu-hilite),
+    8px 10px 20px var(--neu-shadow-dark),
+    inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-raised-sm:
+    -4px -4px 10px var(--neu-hilite),
+    5px 6px 12px var(--neu-shadow-dark),
+    inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-raised-xs:
+    -3px -3px 7px var(--neu-hilite),
+    3px 4px 8px var(--neu-shadow-soft),
+    inset 0 1px 0 var(--neu-hilite-edge);
+  --neu-inset:
+    inset 5px 6px 12px rgba(132, 141, 158, 0.50),
+    inset -5px -5px 10px var(--neu-hilite);
+  --neu-inset-sm:
+    inset 3px 3px 6px rgba(132, 141, 158, 0.48),
+    inset -3px -3px 6px var(--neu-hilite);
+  --neu-pressed:
+    inset 3px 4px 8px rgba(132, 141, 158, 0.55),
+    inset -3px -3px 7px var(--neu-hilite);
+
+  /* ---- Graphite names, mapped to the Giga palette ---- */
+  --canvas: var(--neu-bg);
+  --surface: var(--neu-bg);
+  --raised: var(--neu-bg);
+  --hover: #dadde3;
+  --pressed: var(--neu-well);
+  --border-subtle: rgba(22, 24, 29, 0.10);
+  --border: rgba(22, 24, 29, 0.16);
+  --border-strong: rgba(22, 24, 29, 0.28);
+  --text: #16181d;
+  --text-secondary: #474c56;
+  --text-muted: #575d68;
+  --text-disabled: #868c96;
+  --text-engraved: #a3a9b3;
+  --accent: var(--neu-red);
+  --accent-fill: var(--neu-red);
+  --accent-fill-hover: #e5212d;
+  --accent-fill-pressed: #b30f1a;
+  --accent-subtle: rgba(217, 18, 31, 0.08);
+  --on-accent: #ffffff;
+  --success: #17703d;
+  --success-subtle: rgba(23, 112, 61, 0.10);
+  --warning: #8f5c00;
+  --warning-subtle: rgba(204, 138, 0, 0.14);
+  --danger: #c4111c;
+  --danger-fill: #d9121f;
+  --danger-subtle: rgba(217, 18, 31, 0.09);
+  --on-danger: #ffffff;
+  --scrim: rgba(60, 66, 78, 0.45);
+  --shadow-popover:
+    -12px -12px 28px rgba(255, 255, 255, 0.6),
+    18px 22px 48px rgba(80, 88, 104, 0.45);
+
+  /* Type: Montserrat (geometric), falling back to the bundled Inter offline */
+  --font-sans: "Montserrat", "Inter", "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --weight-semibold: 600;
 
-  --type-display: 600 24px/32px var(--font-sans);
-  --type-title: 600 18px/26px var(--font-sans);
-  --type-heading: 600 15px/22px var(--font-sans);
+  --type-display: 700 26px/32px var(--font-sans);
+  --type-title: 600 20px/28px var(--font-sans);
+  --type-heading: 600 16px/24px var(--font-sans);
   --type-body: 400 13px/20px var(--font-sans);
-  --type-label: 500 13px/20px var(--font-sans);
-  --type-small: 400 12px/16px var(--font-sans);
-  --type-caption: 500 11px/16px var(--font-sans);
+  --type-label: 600 12.5px/20px var(--font-sans);
+  --type-small: 500 12px/18px var(--font-sans);
+  --type-caption: 700 10.5px/16px var(--font-sans);
   --type-mono: 400 12px/18px var(--font-mono);
 
-  /* Spacing: nothing between these steps */
+  /* Spacing */
   --space-1: 2px;
   --space-2: 4px;
   --space-3: 8px;
@@ -133,25 +121,26 @@
   --space-7: 32px;
   --space-8: 48px;
 
-  /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  /* Radius: round and generous */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-card: 26px;
   --radius-full: 999px;
 
   /* Sizes */
-  --control-h: 28px;
-  --control-h-sm: 24px;
-  --control-h-lg: 32px;
-  --control-pad-x: 10px;
+  --control-h: 34px;
+  --control-h-sm: 28px;
+  --control-h-lg: 40px;
+  --control-pad-x: 14px;
   --icon: 16px;
-  --row-h: 32px;
+  --row-h: 36px;
   --sidebar-w: 220px;
-  --toolbar-h: 40px;
-  --page-pad: 16px;
+  --toolbar-h: 52px;
+  --page-pad: 28px;
   --content-max: 960px;
-  --dialog-w: 420px;
+  --dialog-w: 440px;
 
   /* Motion */
   --motion-fast: 120ms;
@@ -174,9 +163,10 @@ body {
   font: var(--type-body);
   background: var(--canvas);
   color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--neu-red);
+  outline-offset: 3px;
 }

@@ -336,6 +336,12 @@ def create_app(machine: Machine, *, cameras: CameraManager | None = None, calibr
     async def index():
         return FileResponse(WEB_DIR / "index.html")
 
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon():
+        # Browsers ask for /favicon.ico on their own; give them the app icon.
+        return FileResponse(WEB_DIR / "icon-512.png", media_type="image/png",
+                            headers={"Cache-Control": "no-cache"})
+
     app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
     return app
 

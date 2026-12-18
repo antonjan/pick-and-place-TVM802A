@@ -3,17 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TVM802 Control</title>
-  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="/static/icon-512.png" type="image/png" sizes="512x512">
-  <link rel="apple-touch-icon" href="/static/icon-180.png">
-  <script>
-    // Apply the saved theme before first paint. No attribute = follow the OS.
-    try {
-      const t = localStorage.getItem("theme");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    } catch (_) { /* storage blocked: follow the OS */ }
-  </script>
+  <title>Giga-TVM802 Control</title>
+  <link rel="icon" href="/static/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/static/icon-512.png?v=2" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/static/icon-180.png?v=2">
+  <meta name="theme-color" content="#e3e6eb">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/static/fonts.css">
   <link rel="stylesheet" href="/static/graphite.css">
   <link rel="stylesheet" href="/static/styles.css">
@@ -21,6 +18,8 @@
 <body>
 <!-- Lucide icons v1.72.0 (ISC), from lucide-static. -->
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
   <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
@@ -48,7 +47,7 @@
 
 <header class="topbar">
   <div class="topbar-row">
-    <h1 class="brand"><img src="/static/icon.svg" alt="" class="brand-icon">TVM802</h1>
+    <h1 class="brand"><img src="/static/icon.svg" alt="" class="brand-icon"><span><span class="brand-giga">Giga</span>-TVM802</span></h1>
     <div class="status">
       <span id="pill-conn" class="badge danger">Offline</span>
       <button id="btn-connect" class="btn btn-small" hidden title="Connect to the machine now (e.g. after a power cycle)"><svg class="icon"><use href="#i-refresh-cw"/></svg>Connect</button>
@@ -67,6 +66,7 @@
     <button class="tab" data-tab="log">Log</button>
     <button class="tab" data-tab="defaults">Defaults</button>
     <span class="spacer"></span>
+    <a class="tab tab-icon tab-link" href="/static/about.html" target="_blank" rel="noopener" title="About Giga Technology (opens in a new tab, so the machine screen stays open)"><svg class="icon"><use href="#i-info"/></svg>About us</a>
     <button class="tab tab-icon" data-tab="settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</button>
   </nav>
   <div class="cam-strip" id="cam-grid">
@@ -239,16 +239,6 @@
 </main>
 
 <main id="tab-settings" data-tab="settings" hidden>
-  <section class="card step" id="step-appearance">
-    <h2>Appearance</h2>
-    <p>Choose the colour theme for this browser.</p>
-    <div class="segmented" id="theme-choice" role="radiogroup" aria-label="Theme">
-      <button data-theme-choice="system" role="radio">System</button>
-      <button data-theme-choice="dark" role="radio">Dark</button>
-      <button data-theme-choice="light" role="radio">Light</button>
-    </div>
-  </section>
-
   <section class="card step" id="step-rules">
     <h2>Nozzle rules</h2>
     <p>Each part is placed by one nozzle, chosen by its package. N1 has the thick tip and N2 the thin tip.</p>
@@ -397,7 +387,7 @@
     <div class="table-wrap table-scroll">
       <table class="feeders">
         <thead>
-          <tr><th>ID</th><th>Name</th><th>Bank</th><th>Kind</th><th class="numeric">Pitch</th><th>Count</th><th>Pick location</th><th>Status</th><th title="Move the down camera to the feeder's pick or needle point">Camera to</th></tr>
+          <tr><th>ID</th><th>Name</th><th data-col-default="hidden">Value</th><th data-col-default="hidden">Package</th><th>Bank</th><th>Kind</th><th class="numeric">Pitch</th><th>Count</th><th>Pick location</th><th>Status</th><th title="Move the down camera to the feeder's pick or needle point">Camera to</th></tr>
         </thead>
         <tbody id="feeder-rows"></tbody>
       </table>
@@ -427,7 +417,7 @@
             <option value="0,-1">−Y</option>
           </select>
         </label>
-        <label class="not-tray">Pitch mm <input name="pitch" class="num" type="number" step="any" min="0"></label>
+        <label class="not-tray">Pitch mm <input name="pitch" class="num" type="number" step="any" min="0" title="mm between pockets. 0 for a strip feeder = always pick at the same spot (hand-fed)."></label>
         <label>Count <input name="count" class="num" type="number" step="1" min="0"></label>
         <label class="not-tray">Capacity <input name="capacity" class="num" type="number" step="1" min="0" placeholder="Unknown"></label>
         <label title="Added to every part placed from this feeder: + = anticlockwise, −90 = 90° clockwise. Use it when the tape holds the parts turned from what KiCad expects.">Rotation offset ° <input name="rotation" class="num" type="number" step="any"></label>
@@ -468,10 +458,14 @@
     <h3>Feeder</h3>
     <div class="actions">
       <button class="btn" data-feeder-action="teach-pick"><svg class="icon"><use href="#i-crosshair"/></svg>Teach pick from camera</button>
+      <button class="btn" data-feeder-action="teach-pick-nozzle"><svg class="icon"><use href="#i-crosshair"/></svg>Teach pick from nozzle</button>
       <button class="btn" data-feeder-action="teach-prick" data-drag-only hidden><svg class="icon"><use href="#i-crosshair"/></svg>Teach prick from camera</button>
+      <button class="btn" data-feeder-action="teach-prick-nozzle" data-drag-only hidden><svg class="icon"><use href="#i-crosshair"/></svg>Teach prick from nozzle</button>
       <button class="btn" data-feeder-action="goto">Go to pick</button>
+      <button class="btn" data-feeder-action="goto-nozzle">Go to pick with nozzle</button>
       <button class="btn" data-feeder-action="feed" data-drag-only hidden>Feed</button>
       <button class="btn" data-feeder-action="teach-tray-end" data-tray-only hidden><svg class="icon"><use href="#i-crosshair"/></svg>Teach last part from camera</button>
+      <button class="btn" data-feeder-action="teach-tray-end-nozzle" data-tray-only hidden><svg class="icon"><use href="#i-crosshair"/></svg>Teach last part from nozzle</button>
     </div>
     <h3>Place target</h3>
     <div class="form-grid" id="place-target">
@@ -494,10 +488,10 @@
       <button class="btn" data-feeder-action="inspect"><svg class="icon"><use href="#i-eye"/></svg>Inspect part</button>
       <button class="btn btn-ghost" data-feeder-action="discard">Discard</button>
     </div>
-    <p class="hint">Click the view to move the head so that point is under the crosshair. To teach a feeder, jog or click until the crosshair is on the centre of the first pocket, then press Teach pick from camera. Home the machine first.</p>
+    <p class="hint">Click the view to move the head so that point is under the crosshair. To teach a feeder, jog or click until the crosshair is on the centre of the first pocket, then press Teach pick from camera. If the camera cannot reach a feeder (for example the front stack), lower the selected nozzle onto the centre of the pocket (jog, nozzle down) and press Teach pick from nozzle instead. Go to pick with nozzle moves that nozzle over the pick point. The nozzle offsets must be calibrated first. Home the machine first.</p>
     <p class="value">Holding: <span id="holding">–</span></p>
     <div class="inspections" id="inspections"></div>
-    <p class="hint">Prick: put the crosshair on the point where the needle enters the tape, then press Teach prick from camera. Drag feeders feed a pitch before each pick when needed. Tray: teach the first part with Teach pick from camera, then the last part (the opposite corner) with Teach last part from camera. Parts are taken row by row; no feed is needed.</p>
+    <p class="hint">Prick: put the crosshair on the point where the needle enters the tape, then press Teach prick from camera. Drag feeders feed a pitch before each pick when needed. Tray: teach the first part with Teach pick from camera, then the last part (the opposite corner) with Teach last part from camera. Parts are taken row by row; no feed is needed. For a feeder the camera cannot reach, lower the selected nozzle onto the point (jog, nozzle down) and press Teach prick from nozzle or Teach last part from nozzle instead; the nozzle offsets must be calibrated first.</p>
   </section>
 </main>
 
@@ -711,5 +705,6 @@
 <script src="/static/job.js"></script>
 <script src="/static/rules.js"></script>
 <script src="/static/defaults.js"></script>
+<script src="/static/columns.js"></script>
 </body>
 </html>

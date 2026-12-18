@@ -85,8 +85,8 @@ class HeadOps:
 
     # ------------------------------------------------------------------ helpers
 
-    def head_for(self, tool: int | str, W) -> tuple[float, float]:
-        """Head position that puts `tool` (1, 2 or "prick") over world point W."""
+    def _offset(self, tool: int | str) -> tuple[float, float]:
+        """The calibrated offset t of `tool` (1, 2 or "prick"): NotCalibrated when it is missing."""
         if tool in (1, 2):
             t = self.calibration.nozzle_offset.get(tool)
             if t is None:
@@ -97,7 +97,17 @@ class HeadOps:
                 raise NotCalibrated("feeder needle has no offset: run the prick offset calibration")
         else:
             raise ValueError(f"unknown tool {tool!r}")
+        return t
+
+    def head_for(self, tool: int | str, W) -> tuple[float, float]:
+        """Head position that puts `tool` (1, 2 or "prick") over world point W."""
+        t = self._offset(tool)
         return (float(W[0]) - t[0], float(W[1]) - t[1])
+
+    def tool_point(self, tool: int | str, H) -> tuple[float, float]:
+        """World point under `tool` (1, 2 or "prick") when the head is at H: the inverse of head_for."""
+        t = self._offset(tool)
+        return (float(H[0]) + t[0], float(H[1]) + t[1])
 
     @contextlib.asynccontextmanager
     async def _exclusive(self, what: str) -> AsyncIterator[None]:

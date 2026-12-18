@@ -9,6 +9,8 @@ The application has two parts:
 
 The application also has a simulator. Use the simulator to learn the application and to test changes when the machine is not available.
 
+![The Job tab with the camera views and the machine controls](../screenshots/01-job-overview.jpg)
+
 > This README is written in ASD-STE100 Simplified Technical English.
 
 ---
@@ -215,7 +217,9 @@ This is the usual sequence for a work session. The sections that follow give the
 
 ## 6. The web interface
 
-The web interface has six tabs: **Setup**, **Feeders**, **Job**, **Log**, **Defaults** and **Settings**. The **Settings** tab is at the right side of the tab bar. The application opens the tab that you used last.
+The web interface has six tabs: **Setup**, **Feeders**, **Job**, **Log**, **Defaults** and **Settings**. The **Settings** tab is at the right side of the tab bar. The application opens the tab that you used last. **About us** (next to **Settings**) shows information about Giga Technology. Click **Back to the machine** to go back.
+
+![The About us page](../screenshots/12-about-us.jpg)
 
 The bar at the top is always on the screen. It does not scroll. It shows:
 
@@ -252,6 +256,8 @@ Keyboard keys:
 
 ### 6.2 Setup tab
 
+![The Setup tab: camera scale, nozzle offsets and prick needle offset](../screenshots/04-setup-calibration.jpg)
+
 Use the Setup tab to calibrate the cameras and the tools. Do the steps in sequence (see [7.1](#71-calibrate-the-machine)).
 
 1. **Down camera scale.** Finds the relation between camera pixels and millimetres.
@@ -264,6 +270,10 @@ Use the Setup tab to calibrate the cameras and the tools. Do the steps in sequen
 
 ### 6.3 Feeders tab
 
+![The Feeders tab: banks and the feeder table](../screenshots/05-feeders-banks-table.jpg)
+
+![The feeder form and the Actions card](../screenshots/07-feeders-form-actions.jpg)
+
 Use the Feeders tab to define feeders and to do manual picks.
 
 - **Banks:** a bank is a stack of tape lanes, for example the front stack or the back stack.
@@ -272,23 +282,32 @@ Use the Feeders tab to define feeders and to do manual picks.
   - **Save layout** keeps the lanes and the parts in the lanes with a name.
   - **Load layout** puts a saved layout back. Use this when you install a different stack.
 - **Feeders:** a table of all feeders. A feeder has a type:
-  - **Strip:** a cut tape. The pick point moves one pitch for each part.
+  - **Strip:** a cut tape. The pick point moves one pitch for each part. With **Pitch** 0, the pick point does not move: use this for a part that you feed by hand to the same position each time. Set the **Capacity** to the number of parts that you put there, or leave it empty.
   - **Drag:** a tape that the needle moves. The pick point does not move.
   - **Tray (IC matrix):** a tray of parts in rows and columns (see [7.15](#715-use-an-ic-tray)).
 - **Camera to** (in each row of the feeder table): **Pick** moves the down camera to the pick point of the feeder, **Prick** to its needle point (drag feeders only). Use them to make sure that the points are correct.
 - **Export** and **Import…:** save all feeders, banks and layouts in one file, and load them again (see [7.4](#74-export-and-import-the-feeders)).
+- **Columns** (above each table): select the columns that the table shows. The red label shows how many columns are hidden. **Show all** shows all columns again.
+
+  ![The Columns menu of the feeder table](../screenshots/06-feeders-columns-menu.jpg)
+
 - **Feeder form:** edit one feeder (value, package, pick point, feed direction, pitch, count, rotation offset, pick depth, needle point). A new feeder gets the default pick depth from the Defaults tab.
   - **Rotation offset °:** the application adds this angle to each part that it places from this feeder. Positive is anticlockwise. For example, −90 turns each part 90° clockwise. Use it when the tape holds the parts at a different angle than KiCad expects (see [7.13](#713-set-the-rotation-of-a-feeder)).
 - **Actions:**
   - **Nozzle:** N1 or N2 for the head actions.
   - **Vision check:** On or Off. With On, **Pick** and **Pick and place at target** inspect the part on the up camera.
   - **Feeder:** **Teach pick from camera** and **Teach prick from camera** record the point at the camera crosshair. **Go to pick** moves the camera to the pick point. **Feed** moves the tape one pitch.
+  - **Teach pick from nozzle**, **Teach prick from nozzle** and **Teach last part from nozzle** record the point under the selected nozzle. **Go to pick with nozzle** moves the selected nozzle over the pick point. Use these buttons for a feeder that the camera cannot reach (see [7.17](#717-teach-a-feeder-with-a-nozzle)).
   - **Place target:** the X, Y, rotation and depth for a place. If X and Y are empty, the application uses the camera crosshair. If the depth is empty, the application uses the default place depth. **Use crosshair** copies the crosshair position into X and Y. **Go to target (camera)** moves the camera to the target.
   - **Head:** **Pick**, **Pick and place at target**, **Place at target**, **Inspect part** and **Discard** operate the selected nozzle. The result of the last inspection of each nozzle shows at **Holding**.
 
 > **NOTE:** After a pick, the vacuum stays on until a place, a discard or an E-stop. The application does not use the vacuum sensor to release the part.
 
 ### 6.4 Job tab
+
+![The Board card with the board marks table](../screenshots/02-job-board-marks.jpg)
+
+![The Fiducials card and the Parts table](../screenshots/03-job-fiducials-parts.jpg)
 
 Use the Job tab to place a full board or panel.
 
@@ -322,9 +341,13 @@ Use the Job tab to place a full board or panel.
 
 ### 6.5 Log tab
 
+![The Log tab](../screenshots/08-log.jpg)
+
 The Log tab shows the last 200 messages, with the newest message first. Errors are red. **Clear log** removes all messages.
 
 ### 6.6 Defaults tab
+
+![The Defaults tab: pick and place, bottom vision and soft limits](../screenshots/09-defaults.jpg)
 
 Use the Defaults tab to change the default values of the machine. You do not have to edit `machine.yaml` in a text editor.
 
@@ -341,6 +364,8 @@ The values are in groups:
 Each value shows a short help text and the built-in default. A changed field has a coloured border. **Default** sets one field back to the built-in default. **Revert** cancels all changes that you did not save. See [7.10](#710-change-the-machine-defaults).
 
 ### 6.7 Settings tab
+
+![The nozzle rules on the Settings tab](../screenshots/10-settings-nozzle-rules.jpg)
 
 - **Appearance:** System, Dark or Light colour theme.
 - **Nozzle rules:** rules that select the nozzle for each package (see [7.5](#75-set-the-nozzle-rules)).
@@ -542,6 +567,8 @@ When you change the origin, the rotation or the panel, the application removes t
 
 ### 7.8 Clear a stuck needle alarm
 
+![The Alarm window](../screenshots/11-alarm-popup.jpg)
+
 The needle sensor tells the application if the needle is up or down. If the needle does not go up after a feed, the application:
 
 - Stops the feed, the pick or the job that is in progress.
@@ -678,6 +705,18 @@ With **Pick with both nozzles** on (Defaults tab, Pick & place), the automatic r
 - It applies only when the job has parts for the two nozzles. Step mode always does one part at a time.
 - If one of the two parts cannot be picked after the tries, the application places the other part, marks the failed part and pauses the job.
 - Try it first on a board that you can lose: it was tested in the simulator only.
+
+### 7.17 Teach a feeder with a nozzle
+
+The down camera cannot reach all feeders (for example the front stack). For these feeders, teach the pick point with a nozzle.
+
+1. Calibrate the nozzle offsets first (Setup tab). The application calculates the point from the nozzle offset.
+2. On the Feeders tab, select the feeder and the **Nozzle** (1 or 2).
+3. Jog the head until the nozzle is above the centre of the first pocket. Lower the nozzle slowly until it almost touches the tape, and make sure that it is on the centre.
+4. Click **Teach pick from nozzle**.
+5. Click **Go to pick with nozzle** to check the point. The nozzles go up before the head moves.
+
+For a drag feeder, **Teach prick from nozzle** records the needle point in the same way. For a tray, **Teach last part from nozzle** records the last part.
 
 ---
 
@@ -844,6 +883,11 @@ Do these tasks before the first job on the machine:
 ---
 
 ## 14. Recent changes
+
+Changes, 14 December 2026:
+
+- **Teach a feeder with a nozzle** for feeders that the camera cannot reach (see [7.17](#717-teach-a-feeder-with-a-nozzle)).
+- **Hand-fed strip feeders:** a strip feeder with pitch 0 picks at the same position each time.
 
 Changes, 18 November 2026:
 

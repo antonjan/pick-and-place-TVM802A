@@ -1,8 +1,10 @@
 """Feeder definitions (config/feeders.yaml) and their bookkeeping.
 
 A strip feeder holds parts in pockets along a tape; part n sits `n * pitch`
-further along `direction` from `pick`. A drag feeder has one fixed pick
-position; a needle on the head pulls the tape by one pitch between picks.
+further along `direction` from `pick`. A strip with pitch 0 is hand-fed: the
+part is always at `pick`, so it picks at the same spot every time. A drag
+feeder has one fixed pick position; a needle on the head pulls the tape by one
+pitch between picks, so a drag feeder needs pitch > 0.
 A tray feeder holds a matrix of parts (an IC tray): `pick` is the first part,
 `tray_end` the last part, and parts are taken row by row. Like a strip it never
 needs a feed.
@@ -54,7 +56,7 @@ class Feeder:
     kind: str = "strip"              # "strip" | "drag" | "tray"
     pick: tuple[float, float] = (0.0, 0.0)       # world mm, see pick_location(); tray: first part
     direction: tuple[float, float] = (1.0, 0.0)  # unit vector along the tape (normalised on load)
-    pitch: float = 4.0               # mm between pockets
+    pitch: float = 4.0               # mm between pockets; strip 0 = hand-fed, same spot every pick
     count: int = 0                   # parts taken so far
     capacity: int | None = None      # strip: pockets in the strip (None = unknown)
     rotation: float = 0.0            # part rotation in the tape (deg)
@@ -130,8 +132,12 @@ class Feeder:
             raise ValueError("feeder id must not be empty")
         if self.kind not in KINDS:
             raise ValueError(f"feeder {self.id}: kind must be one of {KINDS}, got {self.kind!r}")
-        if not self.pitch > 0:
-            raise ValueError(f"feeder {self.id}: pitch must be > 0")
+        if math.isnan(self.pitch):
+            raise ValueError(f"feeder {self.id}: pitch must be a number")
+        if self.pitch < 0:
+            raise ValueError(f"feeder {self.id}: pitch must not be negative")
+        if self.kind == "drag" and self.pitch == 0:
+            raise ValueError(f"feeder {self.id}: drag feeder: pitch must be > 0")
         self.direction = _unit(self.direction)
         if self.direction == (0.0, 0.0):
             raise ValueError(f"feeder {self.id}: direction must not be zero")

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Giga Technology · Giga-TVM802</title>
+  <meta name="theme-color" content="#e3e6eb">
+  <link rel="icon" href="/static/icon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/static/icon-512.png?v=2" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/static/icon-180.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/graphite.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    /* Page layout only: colours, shadows and type come from graphite.css / styles.css */
+    .about { max-width: 860px; margin: 0 auto; padding: 48px var(--page-pad) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .about-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .about-top a, .shop-link { text-decoration: none; }
+    .facts strong { color: var(--text); }
+    .hero { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; padding: 36px 40px; }
+    /* Company logo on a recessed plate (shown near its native 200 × 47 px so it stays sharp) */
+    .logo-well { display: grid; place-items: center; padding: 28px 30px; border-radius: var(--radius-xl); background: var(--neu-face-well); box-shadow: var(--neu-inset); }
+    .logo-well img { display: block; width: 220px; max-width: 100%; height: auto; }
+    .eyebrow { font: var(--type-caption); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .hero h1 { font: 800 34px/1.15 var(--font-sans); letter-spacing: -0.01em; margin: 0 0 12px; }
+    .hero p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; align-items: start; }
+    .about .card p { color: var(--text-secondary); line-height: 1.75; }
+    .about .card p + p { margin-top: 12px; }
+    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .facts li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; line-height: 1.6; color: var(--text-secondary); }
+    .facts li::before {
+      content: ""; width: 10px; height: 10px; margin: 7px 0 0 6px; border-radius: 50%;
+      background: var(--neu-grad-diag); box-shadow: var(--neu-glow-sm);
+    }
+    .place { display: flex; align-items: center; gap: 16px; }
+    .pin {
+      flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--neu-face); box-shadow: var(--neu-raised-sm); color: var(--neu-red);
+    }
+    .pin svg { width: 24px; height: 24px; }
+    .place strong { display: block; font: 700 16px/1.4 var(--font-sans); color: var(--text); }
+    .place span { color: var(--text-muted); font-size: 13px; }
+    @media (max-width: 640px) {
+      .about { padding-top: 28px; gap: 28px; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; justify-items: center; }
+      .hero h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+<main class="about">
+  <div class="about-top">
+    <span style="font: 800 18px/24px var(--font-sans); letter-spacing: 0.04em;"><span class="brand-giga">Giga</span>-TVM802</span>
+    <a class="btn" href="/">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+      Back to the machine
+    </a>
+  </div>
+
+  <section class="card hero">
+    <div class="logo-well"><img src="/static/giga-technology-logo.png" alt="Giga Technology" width="200" height="47"></div>
+    <div>
+      <p class="eyebrow">About us</p>
+      <h1><span class="brand-giga">Giga</span> Technology</h1>
+      <p>Giga Technology is an engineering company based in Alrode, Alberton, in Gauteng, South Africa. We specialise in RF, radio and communication equipment, and we also take on research and development work.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What we do</h2>
+    <ul class="facts">
+      <li><span><strong>RF and radio</strong> — radio-frequency and radio equipment.</span></li>
+      <li><span><strong>Communication gear</strong> — equipment for reliable communication links.</span></li>
+      <li><span><strong>Research and development</strong> — taking new ideas from first prototype through to working hardware.</span></li>
+    </ul>
+  </section>
+
+  <div class="about-grid">
+    <section class="card">
+      <h2>Shop</h2>
+      <p>Browse our products and order online.</p>
+      <div class="actions" style="margin-bottom: 0;">
+        <a class="btn btn-primary shop-link" href="https://www.giga.co.za" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+          Visit www.giga.co.za
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Find us</h2>
+      <div class="place">
+        <span class="pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div>
+          <strong>Alrode, Alberton</strong>
+          <span>Gauteng, South Africa</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
